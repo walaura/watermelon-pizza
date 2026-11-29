@@ -298,7 +298,7 @@ The world outside town is also full of danger now. Many of the robots have gone 
 
 Broad strokes are all there but please consider all details non final until the game is pressed. I can’t wait for you to try it. 
 
-The best ways to keep yourself updated are this blog (sub to the rss) or my [bsky](https://bsky.app/profile/freezydorito.lol) where I post smaller updates.
+The best ways to keep yourself updated are this blog (sub to the rss) or my [bsky](https://bsky.app/profile/freezydorito.bsky.social) where I post smaller updates.
 
 -l
 

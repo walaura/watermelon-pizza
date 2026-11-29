@@ -54,7 +54,7 @@ const wordsArticlePage = async (post: Post) => {
     class="header-scream"
     href="https://bsky.app/search?q=${encodeURIComponent(
       post.meta.permalink,
-    )}+from%3Afreezydorito.lol"
+    )}+from%3Afreezydorito.bsky.social"
   >
     <small>Done reading?</small>
     <span>Scream back at me!</span>
@@ -83,7 +83,7 @@ const wordsArticlePage = async (post: Post) => {
       <a
         href="https://bsky.app/search?q=${encodeURIComponent(
           post.meta.permalink,
-        )}+from%3Afreezydorito.lol"
+        )}+from%3Afreezydorito.bsky.social"
         >I have probably posted this on bluesky</a
       >
       and you can respond there! And if I haven't just ping me there or

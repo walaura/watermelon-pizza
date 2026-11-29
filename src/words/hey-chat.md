@@ -68,7 +68,7 @@ It's dawned on me that if you are still parasocially following me enough to keep
 
 ## Laura the software engineer
 
-Around 18 months ago I made an a now weirdly prophetic post about getting promoted as well as [gaining a cool scepter](https://bsky.app/profile/freezydorito.lol/post/3lhwbzwhibc25) and then went radio silent for a while. 
+Around 18 months ago I made an a now weirdly prophetic post about getting promoted as well as [gaining a cool scepter](https://bsky.app/profile/freezydorito.bsky.social/post/3lhwbzwhibc25) and then went radio silent for a while. 
 
 The scepter was cursed. Go figure.
 
