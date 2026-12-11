@@ -5,6 +5,12 @@
   "spellright.documentTypes": [
     "markdown",
     "latex",
-    "plaintext"
-  ]
+    "plaintext",
+    "mdc"
+  ],
+  "spellright.parserByClass": {
+    "mdc": {
+      "parser": "markdown"
+    }
+  }
 }
