@@ -67,7 +67,6 @@ const wordsArticlePage = async (post: Post) => {
     day: "numeric",
   });
   const dateForMeta = dateObj.toISOString();
-
   const htmlContent =
     `<div class="article-heading"><date datetime="${dateForMeta}">${dateForHumans}</date>` +
     `<h1>${post.meta.title}</h1></div>` +
@@ -98,6 +97,7 @@ const wordsArticlePage = async (post: Post) => {
   </article>`;
 
   const body = html`<div class="🧃-glitchbar"></div>
+    ${post.maybeHoist ? `${post.maybeHoist}` : ""}
     <div class="article-wrapper">
       <article>${htmlContent}</article>
       ${backLine}

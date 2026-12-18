@@ -23,6 +23,7 @@ export type Post = {
   meta: Meta;
   maybeCss: string | null | undefined;
   maybeGlobalCss: string | null | undefined;
+  maybeHoist: string | null | undefined;
 };
 
 const closeZone = (ref: DepthRef) => {
@@ -100,6 +101,7 @@ export const parseMd = async (
   let meta = {};
   let maybeCss = "";
   let maybeGlobalCss = "";
+  let maybeHoist = "";
 
   const previousDepth: DepthRef = {
     __current: 2,
@@ -139,6 +141,9 @@ export const parseMd = async (
         }
         if (token.type === "code" && token.lang === "css-glob") {
           maybeGlobalCss = token.text;
+        }
+        if (token.type === "code" && token.lang === "hoist") {
+          maybeHoist = token.text;
         }
         if (!("date" in meta) && token.type !== "footnotes") {
           token.type = "space";
@@ -226,5 +231,6 @@ export const parseMd = async (
     meta: meta as Meta,
     maybeCss: process.env.WMPZ_NO_CSS ? null : maybeCss,
     maybeGlobalCss,
+    maybeHoist,
   };
 };

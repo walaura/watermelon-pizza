@@ -1,24 +1,48 @@
 ```css-glob
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC@8..144,-10..0,25..151,100..1000,-200..150,27..175,323..603,25..135,649..854,-305..-98,560..788,416..570,528..760&display=swap');
+
+.fake-head {
+    margin: 0 var(--basis-padding);
+
+    div{
+        max-width:var(--basis-min-width);
+        margin: auto;
+        background: repeating-linear-gradient(black, black 2px, rgba(255,255,255,.2) 2px, rgba(255,255,255,.2) 4px), linear-gradient(to bottom, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0) 76.44%), #004FC6;
+        background-blend-mode: color-dodge, color-dodge, normal;
+        box-shadow: inset 0px -1px 4px 1px rgba(255, 255, 255, 0.6), 0 9px 16.9px #00000080, 0 0 0 1px rgba(0,0,0,.2);
+        border-radius: 0 0 1em 1em;
+        position:relative;
+        padding:.5em 1em;
+        
+        img {
+            height: 3rem;
+            display:block;
+        }
+    }
+}
+
 ```
 
 ```css
 & {
     font-family: 'Roboto Flex';
     background: #d7d7d7;
+    background: linear-gradient(to bottom, #fff, #d7d7d7 60rem) repeat-x top;
+    padding-inline: 0;
 }
 h2 {
     line-height:1;
     font-weight: 600;
     font-stretch: 110%;
     font-variation-settings: 'GRAD' 0, 'XOPQ' 114, 'XTRA' 468, 'YOPQ' 60, 'YTAS' 750, 'YTDE' -203, 'YTFI' 738, 'YTLC' 440, 'YTUC' 712, 'slnt' 0;
-    padding: 1vw;
-    margin: -2vw;
-    margin-bottom:1vw;
-    background: url(data-url:pix/echoes-from-meteor-lake/bg1.png?as=webp);
-    background-size:cover;
+    padding: 1rem;
+    margin: calc(min(2rem, 5vw) * -1);
+    margin-bottom:1rem;
+    background: repeating-linear-gradient(black, black 2px, rgba(255,255,255,.2) 2px, rgba(255,255,255,.2) 4px), linear-gradient(to bottom, rgba(255, 255, 255, 0.74) 25%, rgba(255, 255, 255, 0) 100%), #ffe600;
+    background-blend-mode: color-dodge, color-dodge, normal;
     color: #000;
-    font-size:1.5em;
+    font-size:1.5rem;
+    box-shadow: inset 0px 2px 2px 0 rgba(255, 255, 255, 0.77);
     text-align:center;
     text-shadow: 2px 2px 1px rgba(0,0,0,.125) ;
     border-bottom: 2px solid #E0A400;
@@ -27,10 +51,14 @@ h2 {
 
 article-zone {
     background:#fff;
-    padding: 2vw;
-    margin-block: 4vw;
+    padding: min(2rem, 5vw);
+    margin-block: 4rem;
     border-radius:1rem;
     box-shadow: 0px 9px 16.9px rgba(0, 0, 0, 0.5), inset 0px 0px 0px 2px rgba(255, 255, 255, 0.7);
+}
+
+iframe {
+    margin-inline: -1rem;
 }
 
 img, video {
@@ -39,15 +67,49 @@ img, video {
 }
 
 .article-heading {
-    text-align:center;
+    text-align:left;
     line-height:.8;
+    padding: 1.5rem 1rem;
+    margin-bottom:2rem;
+    margin-top:0;
+    border-radius: 1rem;
+    background: #fff;
+    background-blend-mode: color-dodge, color-dodge, normal;
+    border: 1px solid #ddd;
+    font-size:1.5rem;
+    box-shadow: 0 .5rem 1rem #00000025;
+    overflow:hidden;
+    position: relative;
+
+    &:before {
+        content:'';
+        background: #E0A400;
+        height:4px;
+        position:absolute;
+        top:0;
+        left:0;
+        right:0
+    }   
+
     h1 {
-        margin-top:.5em;
+        margin-top:1rem;
         font-stretch: 110%;
         font-variation-settings: 'GRAD' 0, 'XOPQ' 114, 'XTRA' 468, 'YOPQ' 60, 'YTAS' 750, 'YTDE' -203, 'YTFI' 738, 'YTLC' 440, 'YTUC' 712, 'slnt' 0;
     }
+
+    date {
+        color: #E0A400;
+        font-weight:800;
+        border-bottom:1px solid #ddd;
+        padding-bottom:.5rem;
+    };
 }
 
+
+```
+
+```hoist
+<div class="fake-head"><div><img src="./pix/ml-devlog/zs.png"/></div></div>
 ```
 
 ```json
@@ -57,6 +119,7 @@ img, video {
   "date": "1797624746"
 }
 ```
+
 
 Another Friday, another update!
 
