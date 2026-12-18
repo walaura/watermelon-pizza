@@ -196,6 +196,9 @@ export const parseMd = async (
             }
             continue;
           }
+          if (token.raw.includes("<video")) {
+            break;
+          }
           if (token.type === "paragraph") {
             length += token.text.length;
           }
