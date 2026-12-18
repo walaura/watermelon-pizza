@@ -142,28 +142,36 @@ I still can’t wrap my head fully around tool scripts. For example, when i chan
 ## Echoes and Godot 4.8
 I got my shit together and upgraded to Godot 4.8, this is neat bc it supports TRAILS natively, the sword trails i got rn are super janky and i also want to use them for **Echoes**
 
-Echoes are a collectible type that only shows up from your camera and its a bit tricky to nail a shot of. Think fairies from DK64. I one of those fantastic shit-coming-together moments, I originally just wanted to make them photo and forget, but all photos are tied to dialogs internally so I could either:
+Echoes are a collectible type that only shows up from your camera and its a bit tricky to nail a shot of. Think fairies from DK64. I originally just wanted to make them take a photo, number goes up. But all photo 'collectibles' are tied to dialogs internally so I could either:
 
-- Refactor this so they aren’t
+- Refactor photos so they don't need a dialog (insane, more in this another week)
 - Hack around it. Say, give them all the same empty dialog and bypass it
-- Figure out a creative solution that gives them a dialog
+- Figure out a creative solution to give them a dialog
 
-I ended up doing all 3 lol. Initially I though it may be cool to flesh out the world by showing you some conversations from other characters. And the second I realized that means i can call them Echoes I was sold (that’s the game’s title!!)
+Aaaaand I ended up doing all 3 lol. Initially I though it may be cool to flesh out the world by showing you some conversations from other characters. The second I did that all this shit came together as I realized that means I can call them Echoes (that’s the game’s title!!)
 
-That was fine but it was lacking a little kapowie, you cant just take a regular photo and it says all this stuff, it’s weird, so i hooked some custom dialogs and scenes to all photos in that range. Tostada faints (it’s hilarious) and you get a little flashback music and everything.
+Added dialogs, that was all fine but it was still lacking a little kapowie, you cant just take a regular photo and it says all this stuff, it’s weird, so i hooked some custom dialogs and scenes to all photos in that range. Tostada faints (it’s hilarious) and you get a little flashback music and everything. The code for this is super ugly SPECIALLY bc i do my memory management like a big girl so the camera unloads after taking a photo, which means while it can fire the first dialog fine, if I want a cutscene after that, the camera is already gone and it won't work. Fun stuff. 
 
-Funny story, the music is ripped straight from [You Should Consider Making a Burger EX](https://store.steampowered.com/app/5140030/You_Should_Consider_Making_a_Burger_EX/). it’s on sale. Buy it.
+If you are curious, the camera now uses its last breath of life to spawn an invisible `CameraPhoto` node or something (the exact name is not important) that handles all the post-photo-taking actions. Saving, dialogs, scenes, etc before removing itself from memory. 
+
+It's actually funny, hilarious, to me, how the simple lazy solution (make up some dialog!) ended up being the hardest but the game is better for it!! I'm really getting into the mood of writing all these characters and it’s neat to see them talk to each other.
+
+Funny story, the music for the scene is ripped straight from [You Should Consider Making a Burger EX](https://store.steampowered.com/app/5140030/You_Should_Consider_Making_a_Burger_EX/). it’s on sale. Buy it.
 
 _No video bc that’s spoilers, you’ll have to wait for the demo._
 
 ## Gear screen
-With the echoes sorted I moved focus to the gear screen. This was basically hacked together with some images and counters to give the illusion of it being real. Still is but now theres a cursor and stuff!
+With the echoes sorted I moved focus to the gear screen. This was basically hacked together with some images and counters to give the illusion of it being real. Still is. But now there’s a cursor and stuff! 
+
+To be more precise, the icons here are now 'proper' components that compose a button and a counter and receive focus. You can't see it in the tweet bc i posted too early but this lets me do nice stuff like zooming them on hover etc which I have and you should watch for if i pop this UI in further videos.
 
 <blockquote class="bluesky-embed" data-bluesky-uri="at://did:plc:7zxb4jzotsbgdppi52ikz3ur/app.bsky.feed.post/3n4uyd7mdws2t" data-bluesky-cid="bafyreigv5kynf7c5awdu3lr5xlgmrx5jonqt5sgd4utxpi5qxx5bubl4ve" data-bluesky-embed-color-mode="system"><p lang="en">did some menuing work on metty lakes to have item descriptions all wired up, yall cant comprehend how hard it is to pop a dialog on top of a menu but its looking legit #gamedev #indiegame<br><br><a href="https://bsky.app/profile/did:plc:7zxb4jzotsbgdppi52ikz3ur/post/3n4uyd7mdws2t?ref_src=embed">[image or embed]</a></p>&mdash; laura (<a href="https://bsky.app/profile/did:plc:7zxb4jzotsbgdppi52ikz3ur?ref_src=embed">@freezydorito.bsky.social</a>) <a href="https://bsky.app/profile/did:plc:7zxb4jzotsbgdppi52ikz3ur/post/3n4uyd7mdws2t?ref_src=embed">December 17, 2026 at 5:17 PM</a></blockquote><script async src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>
 
-Not gonna lie, I find the UI aspects of the game the most tedious, most likely because thats sort of my day job but also because there’s so much to think about! You’d think theres more in 3D but i’m not juggling with focus states across nested screens in there. In 3D i can just trap you in a room until the problem is solved.
+Not gonna lie, I find the UI aspects of the game the most tedious, most likely because thats sort of my day job but also because there’s so much to think about! You’d think there’s more in 3D but I’m not juggling with focus states across nested screens in there. In 3D i can just trap you in a room until the problem is solved.
 
-Anyway, popping dialogs was a bit tricky with making sure your a press on the dialog didn’t end up also a pressing the screen under. Normally I just pause the game but this is already paused and you can’t double paused so I just manually freeze the screen before opening the dialog and unfreeze it after. Seems to work.
+Anyway, popping dialogs was a bit tricky with making sure your a press on the dialog didn’t end up also a pressing the screen under. Normally I just pause the game but this is already paused and you can’t double paused so I just manually freeze the screen before opening the dialog and unfreeze it after. Seems to work fine? 
+
+Imma be real for a second. Sometimes I peek at [the code for Ocarina of Time](https://github.com/zeldaret/oot) to see how they did certain UI specifics like dungeon rooms and if _that_ got a 99 in metacritic I'm fine probably.
 
 ---
 
